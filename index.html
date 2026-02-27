@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4A90E2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>German Flashcards B2</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-language"></i> German B2</h1>
+                <div class="stats-summary">
+                    <span id="cardsDue">0 due</span>
+                    <span id="streak">0 day streak</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navigation Tabs -->
+            <nav class="tab-navigation">
+                <button class="tab-btn active" data-tab="study">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Study</span>
+                </button>
+                <button class="tab-btn" data-tab="vocabulary">
+                    <i class="fas fa-book"></i>
+                    <span>Vocabulary</span>
+                </button>
+                <button class="tab-btn" data-tab="stats">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress</span>
+                </button>
+            </nav>
+
+            <!-- Study Tab -->
+            <section id="study-tab" class="tab-content active">
+                <div id="study-session">
+                    <!-- Flashcard -->
+                    <div class="flashcard-container">
+                        <div class="flashcard" id="flashcard">
+                            <div class="flashcard-front">
+                                <div class="card-level" id="cardLevel">A1</div>
+                                <div class="card-word" id="cardWord">Hallo</div>
+                                <div class="card-hint">Tap to reveal</div>
+                                <button class="audio-btn" id="audioBtn" aria-label="Hear pronunciation">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="flashcard-back">
+                                <button class="audio-btn audio-btn-back" id="audioBtnBack" aria-label="Hear pronunciation with example">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                                <div class="card-translation" id="cardTranslation">Hello</div>
+                                <div class="card-example" id="cardExample">
+                                    <span class="example-de">Hallo, wie geht's?</span>
+                                    <span class="example-en">Hello, how are you?</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rating Buttons -->
+                    <div class="rating-buttons" id="ratingButtons" style="display: none;">
+                        <button class="rate-btn again" data-rating="1">
+                            <i class="fas fa-redo"></i>
+                            <span>Again</span>
+                            <small>&lt;1 min</small>
+                        </button>
+                        <button class="rate-btn hard" data-rating="3">
+                            <i class="fas fa-frown"></i>
+                            <span>Hard</span>
+                            <small>2 days</small>
+                        </button>
+                        <button class="rate-btn good" data-rating="4">
+                            <i class="fas fa-meh"></i>
+                            <span>Good</span>
+                            <small>4 days</small>
+                        </button>
+                        <button class="rate-btn easy" data-rating="5">
+                            <i class="fas fa-smile"></i>
+                            <span>Easy</span>
+                            <small>7 days</small>
+                        </button>
+                    </div>
+
+                    <!-- Session Complete -->
+                    <div id="sessionComplete" style="display: none;" class="session-complete">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>Session Complete!</h2>
+                        <p id="sessionStats">You reviewed 10 cards</p>
+                        <button class="btn-primary" id="newSessionBtn">Start New Session</button>
+                    </div>
+
+                    <!-- No Cards Due -->
+                    <div id="noCardsDue" style="display: none;" class="no-cards">
+                        <i class="fas fa-coffee"></i>
+                        <h2>No cards due!</h2>
+                        <p>Come back later or add new vocabulary</p>
+                        <button class="btn-primary" id="studyNewBtn">Study New Words</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vocabulary Tab -->
+            <section id="vocabulary-tab" class="tab-content">
+                <div class="vocabulary-list">
+                    <div class="vocabulary-header">
+                        <input type="text" id="searchVocabulary" placeholder="Search vocabulary...">
+                        <button class="btn-add" id="addWordBtn">
+                            <i class="fas fa-plus"></i> Add Word
+                        </button>
+                    </div>
+                    <div class="filter-level">
+                        <button class="filter-btn active" data-level="all">All</button>
+                        <button class="filter-btn" data-level="A1">A1</button>
+                        <button class="filter-btn" data-level="A2">A2</button>
+                        <button class="filter-btn" data-level="B1">B1</button>
+                        <button class="filter-btn" data-level="B2">B2</button>
+                    </div>
+                    <div id="vocabularyList" class="vocabulary-items"></div>
+                </div>
+            </section>
+
+            <!-- Stats Tab -->
+            <section id="stats-tab" class="tab-content">
+                <div class="stats-container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-layer-group"></i>
+                            <div class="stat-value" id="totalCards">0</div>
+                            <div class="stat-label">Total Cards</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <div class="stat-value" id="cardsDueStat">0</div>
+                            <div class="stat-label">Due Today</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="stat-value" id="cardsLearned">0</div>
+                            <div class="stat-label">Cards Learned</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-fire"></i>
+                            <div class="stat-value" id="streakStat">0</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <h3>Learning Progress</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">0% mastered</span>
+                        </div>
+                    </div>
+
+                    <div class="level-progress">
+                        <h3>Cards by Level</h3>
+                        <div class="level-stats" id="levelStats"></div>
+                    </div>
+
+                    <div class="activity-chart">
+                        <h3>Activity (Last 7 Days)</h3>
+                        <div class="activity-bars" id="activityBars"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Word Modal -->
+    <div id="addWordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Word</h2>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="addWordForm">
+                <div class="form-group">
+                    <label for="newGerman">German Word *</label>
+                    <input type="text" id="newGerman" required placeholder="e.g., das Haus">
+                </div>
+                <div class="form-group">
+                    <label for="newTranslation">Translation *</label>
+                    <input type="text" id="newTranslation" required placeholder="e.g., the house">
+                </div>
+                <div class="form-group">
+                    <label for="newLevel">Level</label>
+                    <select id="newLevel">
+                        <option value="A1">A1 - Beginner</option>
+                        <option value="A2">A2 - Elementary</option>
+                        <option value="B1">B1 - Intermediate</option>
+                        <option value="B2">B2 - Upper Intermediate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="newExample">Example Sentence (German)</label>
+                    <input type="text" id="newExample" placeholder="e.g., Das ist mein Haus">
+                </div>
+                <div class="form-group">
+                    <label for="newExampleEn">Example Translation</label>
+                    <input type="text" id="newExampleEn" placeholder="e.g., That is my house">
+                </div>
+                <button type="submit" class="btn-primary">Add Word</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Load extended vocabulary first (4500+ words), then base vocabulary -->
+    <script src="vocabulary-extended.js"></script>
+    <script src="vocabulary-data.js"></script>
+    <script src="spaced-repetition.js"></script>
+    <script src="flashcard.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
